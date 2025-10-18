@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mood Setup</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Mood Selection -->
+    <div class="question active" id="q1">
+      <h2>How are you feeling today?</h2>
+      <div class="options">
+        <div class="option happy" onclick="setMood('happy')">😊 Happy</div>
+        <div class="option sad" onclick="setMood('sad')">😢 Sad</div>
+        <div class="option angry" onclick="setMood('angry')">😡 Angry</div>
+        <div class="option moodswing" onclick="setMood('moodswing')">😵 Mood Swing</div>
+        <div class="option neutral" onclick="setMood('neutral')">😐 Neutral</div>
+      </div>
+      
+    </div>
+  </div>
+
+  <script>
+    function setMood(mood) {
+      localStorage.setItem("userMood", mood);
+      window.location.href = "dashboard.html"; // redirect to main dashboard
+    }
+  </script>
+</body>
+</html>

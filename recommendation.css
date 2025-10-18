@@ -1,0 +1,224 @@
+/* ===== Global Styles ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+
+body {
+  background: #f5f7fa;
+  color: #333;
+  line-height: 1.6;
+}
+
+/* ===== Navbar ===== */
+header {
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+header .container {
+  max-width: 1200px;
+  height:10px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 40px 20px;
+
+}
+
+header .logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 40px;
+  font-weight: 600;
+  color: #444;
+}
+
+header .logo img {
+  width: 48px;
+  height: 48px;
+}
+
+header nav a {
+  margin-left: 70px;
+  text-decoration: none;
+  color: #444;
+  font-weight: 700;
+  transition: 0.3s;
+  font-size: 17px;
+}
+
+header nav a:hover {
+  color: #6366f1;
+}
+
+header .settings button {
+  padding: 10px 2px;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  border: 1px solid #ccc;
+  cursor: pointer;
+  font-size: 25px;
+}
+/* Navbar */
+nav {
+  background: white ;
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 18px;
+  padding: 10px 15px;
+}
+
+/*nav a:hover {
+  background: #117ecb;
+  border-radius: 5px;
+}*/
+
+/* Sidebar */
+.sidebar {
+  height: 100%;
+  width: 0;  /* hidden by default */
+  position: fixed;
+  top: 0;
+  left: 0;
+  background-color: #554d4d;
+  overflow-x: hidden;
+  transition: 0.4s;
+  padding-top: 60px;
+  z-index: 1000;
+}
+
+.sidebar a {
+  padding: 15px 25px;
+  text-decoration: none;
+  font-size: 20px;
+  color: #ddd;
+  display: block;
+  transition: 0.3s;
+}
+
+.sidebar a:hover {
+  background: #f7f4f4;
+  color: white;
+}
+
+.sidebar .closebtn {
+  position: absolute;
+  top: 10px;
+  right: 25px;
+  font-size: 30px;
+  color: white;
+}
+/*--- recommendation ---*/
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  font-family: Arial, sans-serif;
+}
+
+.box {
+  background: #fff;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.box h2 {
+  text-align: center;
+  font-size: 24px;
+  margin-bottom: 20px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* 2 cards per row */
+  gap: 20px;
+}
+
+.card {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  background: #fafafa;
+  border: 1px solid #ddd;
+  padding: 15px;
+  border-radius: 12px;
+  transition: box-shadow 0.3s ease, transform 0.2s ease;
+}
+
+.card:hover {
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  transform: translateY(-3px);
+}
+
+.icon {
+  font-size: 28px;
+  flex-shrink: 0;
+}
+
+.info h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.info h3 a {
+  color: #0077cc;
+  text-decoration: none;
+}
+
+.info h3 a:hover {
+  text-decoration: underline;
+}
+
+.info p {
+  font-size: 13px;
+  color: #555;
+  margin-top: 6px;
+}
+
+.tag {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 3px 8px;
+  border-radius: 6px;
+  color: #fff;
+  margin: 5px 0;
+}
+
+/* Platform colors */
+.youtube { background: #ff0000; }
+.ebook { background: #4cafa8; }
+.podcast { background: #9c27b0; }
+.spotify { background: #1db954; }
+.instagram { background: rgb(185, 90, 106);}
+.facebook { background:rgb(222, 222, 53); }
+.linkedin { background: #0077b5; }
+.twitter { background: #07090a; }
+
+/* ===== Footer ===== */
+footer {
+  background: #fff;
+  text-align: center;
+  padding: 20px;
+  font-size: 14px;
+  color: #777;
+  border-top: 1px solid #eee;
+  margin-top: 40px;
+}

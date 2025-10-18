@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.6">
+  <title>MoodFlow Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css">
+
+  <style>
+    /* 🔔 Popup styles */
+    #emotion-popup {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: #333;
+      color: #fff;
+      padding: 15px 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      display: none;
+      font-size: 16px;
+      z-index: 2000;
+      animation: fadeInOut 4s ease forwards;
+    }
+
+    @keyframes fadeInOut {
+      0% { opacity: 0; transform: translateY(-20px); }
+      10% { opacity: 1; transform: translateY(0); }
+      80% { opacity: 1; }
+      100% { opacity: 0; transform: translateY(-20px); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <header>
+    <div class="container">
+      <!-- Logo -->
+      <div class="logo">
+        <img src="image/FERA-UI LOGO HD.png" style="width:300px;height: 300px; position: absolute; margin-top: 3%; right: 84%;" alt="MoodFlow Logo">
+      </div>
+
+      <!-- Navigation -->
+      <nav>
+        <a href="dashboard.html">Home</a>
+        <a href="Recommendation.html">Recommendations</a>
+        <a href="Contact-us.html">Contact Us</a>
+      </nav>
+      <div id="sidebar" class="sidebar">
+        <a href="javascript:void(0)" class="closebtn" onclick="closeSidebar()">×</a>
+        <a href="#happy">😊 Happy</a>
+        <a href="#sad">😢 Sad</a>
+        <a href="#angry">😡 Angry</a>
+        <a href="#moodswing">😵 Mood Swing</a>
+        <a href="#neutral">😐 Neutral</a>
+      </div>
+
+      <!-- Settings -->
+      <div class="settings">
+        <button style="background-color: rgb(232, 232, 232);">⚙️</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1 id="hero-title">Welcome to Your Mood Dashboard</h1>
+      <a href="Recommendation.html">
+        <button>Explore Now</button>
+      </a>
+    </div>
+  </section>
+
+  <section>
+    <h2 style="font-weight:700; color: brown; font-size: 50px; margin-left: 40%;">Recommendations</h2>
+    <!-- Empty container for JS injection -->
+    <div class="recommendations" id="recommendations"></div>
+  </section>
+
+  <!-- Quick Links -->
+  <section>
+    <div class="quick-links">
+      <a href="https://www.instagram.com/" target="_blank" style="text-decoration: none;">
+        <div class="link-box" style="background: rgb(174, 54, 74);">Instagram</div>
+      </a>
+      <a href="https://www.facebook.com/" style="text-decoration: none;">
+        <div class="link-box" style="background:blue;">Facebook</div>
+      </a>
+      <a href="https://www.youtube.com/" style="text-decoration: none;">
+        <div class="link-box" style="background: red;">YouTube</div>
+      </a>
+      <a href="https://www.linkedin.com/" style="text-decoration: none;">
+        <div class="link-box" style="background: rgb(13, 13, 146);">Linked In</div>
+      </a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 MoodFlow. All rights reserved.</p>
+  </footer>
+
+  <!-- 🔔 Popup -->
+  <div id="emotion-popup"></div>
+
+  <!-- Existing dashboard script -->
+  <script src="dashboard.js"></script>
+
+  <!-- ✅ New Face Emotion Reaction Script with Popup -->
+  <script>
+    let lastEmotion = "";
+
+    async function fetchEmotion() {
+      try {
+        const response = await fetch('../current_emotion.json?' + new Date().getTime());
+        const data = await response.json();
+        const emotion = data.emotion.toLowerCase();
+
+        const title = document.getElementById("hero-title");
+        const recs = document.getElementById("recommendations");
+
+        // Reset recommendations
+        recs.innerHTML = "";
+
+        // Popup if emotion changed
+        if (emotion !== lastEmotion && emotion !== "unknown") {
+          showPopup(`Your mood is detected as: ${emotion.toUpperCase()} 🎭`);
+          lastEmotion = emotion;
+        }
+
+        // Default content
+        let spotifyEmbed = "";
+        let youtubeEmbed = "";
+        let ebookLink = "";
+        let podcastLink = "";
+
+        if (emotion === "happy") {
+          title.innerText = "😀 You look Happy!";
+          spotifyEmbed = "https://open.spotify.com/embed/playlist/37i9dQZF1DXdPec7aLTmlC";
+          youtubeEmbed = "https://www.youtube.com/embed/5qap5aO4i9A";
+          ebookLink = "https://www.gutenberg.org/ebooks/1661";
+          podcastLink = "https://www.listennotes.com/c/4d3fe717742d4963a85562e9f84d8c79/";
+        } else if (emotion === "sad") {
+          title.innerText = "😢 Feeling Sad?";
+          spotifyEmbed = "https://open.spotify.com/embed/playlist/37i9dQZF1DWVrtsSlLKzro";
+          youtubeEmbed = "https://www.youtube.com/embed/2OEL4P1Rz04";
+          ebookLink = "https://www.gutenberg.org/ebooks/1342";
+          podcastLink = "https://www.listennotes.com/c/2f3c7b746e5c4c4b9c8aeb8c81af1b6e/";
+        } else if (emotion === "angry") {
+          title.innerText = "😡 You're Angry!";
+          spotifyEmbed = "https://open.spotify.com/embed/playlist/37i9dQZF1DX76Wlfdnj7AP";
+          youtubeEmbed = "https://www.youtube.com/embed/DuDz6B4cqVc";
+          ebookLink = "https://www.gutenberg.org/ebooks/2701";
+          podcastLink = "https://www.listennotes.com/c/7f3b8cc6a96745e1a66ef78d4bc4f90b/";
+        } else if (emotion === "neutral") {
+          title.innerText = "😐 Just Neutral Today";
+          spotifyEmbed = "https://open.spotify.com/embed/playlist/37i9dQZF1E4s4rrLyrP0n2";
+          youtubeEmbed = "https://www.youtube.com/embed/K1xwe0GJxU8";
+          ebookLink = "https://www.gutenberg.org/ebooks/84";
+          podcastLink = "https://www.listennotes.com/c/ffdf416fe9b0485f8bfc56f9f9b8e1ff/";
+        } else if (emotion === "fear") {
+          title.innerText = "😨 Feeling Fearful?";
+          spotifyEmbed = "https://open.spotify.com/embed/playlist/37i9dQZF1DX59NCqCqJtoH";
+          youtubeEmbed = "https://www.youtube.com/embed/hY7m5jjJ9mM";
+          ebookLink = "https://www.gutenberg.org/ebooks/5200"; // Metamorphosis
+          podcastLink = "https://www.listennotes.com/c/3ebc5d1e8cf6486b81f1b291f6e5fbb0/";
+        } else {
+          title.innerText = "🤔 Detecting Mood...";
+        }
+
+        // Inject 4 components
+        recs.innerHTML = `
+          <div class="card">
+            <h3>Spotify Playlist</h3>
+            <iframe style="border-radius:12px" src="${spotifyEmbed}" width="100%" height="180" frameborder="0" allow="encrypted-media"></iframe>
+          </div>
+          <div class="card">
+            <h3>YouTube Video</h3>
+            <iframe width="100%" height="180" src="${youtubeEmbed}" frameborder="0" allowfullscreen></iframe>
+          </div>
+          <div class="card">
+            <h3>Free eBook</h3>
+            <a href="${ebookLink}" target="_blank">📖 Read here</a>
+          </div>
+          <div class="card">
+            <h3>Podcast</h3>
+            <a href="${podcastLink}" target="_blank">🎧 Listen here</a>
+          </div>
+        `;
+      } catch (err) {
+        console.error("Error fetching emotion:", err);
+      }
+    }
+
+    // Function to show popup
+    function showPopup(message) {
+      const popup = document.getElementById("emotion-popup");
+      popup.innerText = message;
+      popup.style.display = "block";
+      setTimeout(() => { popup.style.display = "none"; }, 4000);
+    }
+
+    // Poll every 1 second
+    setInterval(fetchEmotion, 1000);
+  </script>
+</body>
+</html>
+ 

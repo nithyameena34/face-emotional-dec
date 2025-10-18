@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.6">
+  <title>MoodFlow Dashboard</title>
+  <link rel="stylesheet" href="contact-us.css">
+</head>
+<!-- Navbar -->
+  <header>
+    <div class="container">
+      <!-- Logo -->
+      <div class="logo">
+        <img src="image/FERA-UI LOGO HD.png" style="width:300px;height: 300px; position: absolute; margin-top: 3%; right: 84%;" alt="MoodFlow Logo">
+      <!---  <span>FERA -UI</span> ---->
+      </div>
+
+      <!-- Navigation -->
+<nav>
+    <a href="dashboard.html">Home</a>
+    <!-- Categories opens sidebar -->
+   <!----<a href="javascript:void(0)" onclick="openSidebar()">Categories</a>-->
+    <a href="#">Recommendations</a>
+    <a href="Contact-us.html">Contact Us</a>
+  </nav>
+<div id="sidebar" class="sidebar">
+    <a href="javascript:void(0)" class="closebtn" onclick="closeSidebar()">×</a>
+    <a href="#happy">😊 Happy</a>
+    <a href="#sad">😢 Sad</a>
+    <a href="#angry">😡 Angry</a>
+    <a href="#moodswing">😵 Mood Swing</a>
+    <a href="#neutral">😐 Neutral</a>
+  </div>
+
+      <!-- Settings -->
+      <div class="settings">
+        <button>⚙️</button>
+      </div>
+    </div>
+  </header>
+<!-- Contact Us Section -->
+<section id="contact" class="contact-section">
+  <h2>Contact Us</h2>
+  <p>We’d love to hear from you! Fill out the form below:</p>
+
+  <form class="contact-form">
+    <input type="text" name="name" placeholder="Your Name" required>
+    <input type="email" name="email" placeholder="Your Email" required>
+    <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
+    <button type="submit">Send Message</button>
+  </form>
+</section>
+  <script src="dashboard.js"></script>
+<!-- Footer -->
+  <footer>
+    <p>© 2025 MoodFlow. All rights reserved.</p>
+  </footer>
+</body>
+</html>

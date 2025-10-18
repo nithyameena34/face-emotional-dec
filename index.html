@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mood Setup</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Question 1 -->
+    <div class="question active" id="q1">
+      <h2>How are you feeling today?</h2>
+      <div class="options">
+        <div class="option" onclick="nextQuestion('q1')">Sad</div>
+        <div class="option" onclick="nextQuestion('q1')">Happy</div>
+        <div class="option" onclick="nextQuestion('q1')">Normal</div>
+        <div class="option" onclick="nextQuestion('q1')">Mood Swing</div>
+      </div>
+      <span class="skip" onclick="nextQuestion('q1')">Skip</span>
+    </div>
+
+    <!-- Question 2 (Wallpaper - shifted up) -->
+    <div class="question" id="q3">
+      <h2>Select a wallpaper</h2>
+      <div class="options">
+        <div class="option" onclick="nextQuestion('q3')">Wallpaper 1</div>
+        <div class="option" onclick="nextQuestion('q3')">Wallpaper 2</div>
+        <div class="option" onclick="nextQuestion('q3')">Wallpaper 3</div>
+      </div>
+      <span class="skip" onclick="nextQuestion('q3')">Skip</span>
+    </div>
+
+    <!-- Question 3 (Adaptive Mode - shifted up) -->
+    <div class="question" id="q4">
+      <h2>Choose adaptive color mode</h2>
+      <div class="options">
+        <div class="option" onclick="finishSetup()">Light Mode</div>
+        <div class="option" onclick="finishSetup()">Dark Mode</div>
+      </div>
+      <span class="skip" onclick="finishSetup()">Skip</span>
+    </div>
+
+    <!-- Completion -->
+    <div class="question" id="done">
+      <h2>🎉 Setup Complete!</h2>
+      <p>Your mood dashboard is ready.</p>
+    </div>
+  </div>
+
+  <script>
+    function nextQuestion(currentId) {
+      document.getElementById(currentId).classList.remove('active');
+      if (currentId === 'q1') document.getElementById('q3').classList.add('active');
+      else if (currentId === 'q3') document.getElementById('q4').classList.add('active');
+    }
+    function finishSetup() {
+      document.querySelectorAll('.question').forEach(q => q.classList.remove('active'));
+      document.getElementById('done').classList.add('active');
+    }
+  </script>
+</body>
+</html>
